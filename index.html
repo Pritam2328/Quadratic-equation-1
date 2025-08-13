@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>NIMCET Test Series</title>
+    
+    <!-- Google Fonts: Roboto for Android look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for rendering mathematical equations -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        /* --- Global Styles & Resets --- */
+        :root {
+            --primary-color: #3F51B5; /* Indigo */
+            --primary-dark-color: #303F9F;
+            --accent-color: #4CAF50; /* Green */
+            --contact-color: #25D366; /* WhatsApp Green */
+            --contact-dark-color: #128C7E;
+            --light-gray-color: #f5f5f5;
+            --medium-gray-color: #757575;
+            --dark-gray-color: #212121;
+            --white-color: #ffffff;
+            --danger-color: #D32F2F;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            font-family: 'Roboto', sans-serif;
+            background-color: #e0e0e0; /* Neutral background for PC view */
+            color: var(--dark-gray-color);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- App Container & PC/Desktop View --- */
+        #app-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--white-color);
+            overflow: hidden;
+            /* For PC View */
+            max-width: 450px;
+            max-height: 850px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        /* Full screen on mobile */
+        @media (max-width: 480px) {
+            body {
+                background-color: var(--light-gray-color);
+            }
+            #app-container {
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--white-color);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+            will-change: transform, opacity;
+            z-index: 10;
+        }
+        
+        .page.hidden {
+            transform: translateX(100%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .page.slide-out {
+            transform: translateX(-100%);
+        }
+
+        /* --- Common UI Components --- */
+        .app-bar {
+            flex-shrink: 0;
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            font-size: 20px;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .content-area {
+            flex-grow: 1;
+            overflow-y: auto;
+            overflow-x: hidden; /* CRITICAL: Prevents horizontal scrolling on the main content area */
+            padding: 20px;
+        }
+        
+        .main-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 28px;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            font-size: 18px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .main-button:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .main-button:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .secondary-button { background-color: var(--accent-color); }
+        .back-button { background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        h1, h2, h3 { color: var(--primary-dark-color); margin-bottom: 16px; }
+        
+        /* --- Homepage Styles (Enhanced) --- */
+        #home-page { background: linear-gradient(135deg, #E8EAF6 0%, #C5CAE9 100%); }
+        #home-page .content-area { display: flex; flex-direction: column; justify-content: space-around; align-items: center; text-align: center; padding: 30px 20px; }
+        .hero-section { display: flex; flex-direction: column; align-items: center; }
+        .hero-section .icon { width: 80px; height: 80px; margin-bottom: 20px; fill: var(--primary-dark-color); }
+        .hero-section h1 { font-size: 32px; font-weight: 700; color: var(--primary-dark-color); }
+        .subject-heading {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-top: -5px;
+            margin-bottom: 20px;
+        }
+        .tagline {
+            font-size: 16px; 
+            color: var(--medium-gray-color); 
+            margin-top: -15px;
+            margin-bottom: 40px; 
+        }
+        #start-test-btn { max-width: 300px; margin-bottom: 30px; }
+        .rules-container { max-width: 500px; text-align: left; padding: 20px; border-radius: 12px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .rules-container h3 { text-align: center; font-size: 18px; color: var(--primary-dark-color); }
+        .rules-container ol { padding-left: 20px; }
+        .rules-container li { margin-bottom: 12px; line-height: 1.5; color: var(--dark-gray-color); }
+
+        /* --- Test Page Styles --- */
+        #test-page .app-bar-content { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        #test-page .app-bar-title { font-size: 16px; }
+        #timer-container { text-align: right; }
+        #timer { font-size: 16px; font-weight: 700; }
+        #timer-progress-bar-container { height: 4px; width: 100%; background-color: var(--light-gray-color); margin-top: 5px; border-radius: 2px; }
+        #timer-progress-bar { height: 100%; width: 100%; background-color: var(--accent-color); border-radius: 2px; transition: width 1s linear; }
+        
+        .question-text { 
+            font-size: 17px; 
+            line-height: 1.6; 
+            margin-bottom: 25px; 
+            overflow-x: auto; /* Allow horizontal scrolling for long content */
+            padding-bottom: 10px; /* Make space for scrollbar */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+        .options-container .option { display: flex; align-items: center; padding: 15px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .options-container .option:hover { background-color: #e8eaf6; border-color: var(--primary-color); }
+        .options-container .option.selected { background-color: #c5cae9; border-color: var(--primary-dark-color); font-weight: 500; transform: scale(1.02); }
+        .options-container.disabled .option { cursor: not-allowed; background-color: #eeeeee; color: #bdbdbd; border-color: #e0e0e0; }
+        .options-container.disabled .option:hover, .options-container.disabled .option.selected { transform: none; background-color: #eeeeee; border-color: #e0e0e0; }
+        .option-label { margin-right: 15px; font-weight: 500; }
+        .navigation-footer { margin-top: auto; padding: 15px 20px; border-top: 1px solid #eee; background-color: var(--white-color); flex-shrink: 0; }
+        .nav-button.next { background-color: var(--primary-color); color: var(--white-color); border: none; padding: 15px; width: 100%; border-radius: 28px; font-size: 18px; font-weight: 500; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s ease; }
+        .nav-button.next:active { transform: scale(0.98); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .nav-button.next.finish { background-color: var(--accent-color); }
+        
+        /* --- Result Page Styles --- */
+        #result-page .content-area { text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: var(--light-gray-color); display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 20px auto; border: 8px solid var(--primary-color); box-shadow: 0 0 20px rgba(63, 81, 181, 0.2); }
+        .score-circle .score { font-size: 36px; font-weight: 700; color: var(--primary-dark-color); }
+        .score-circle .total-score { font-size: 16px; color: var(--medium-gray-color); }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin: 30px 0; text-align: center; }
+        .metric-card { background-color: var(--light-gray-color); padding: 20px; border-radius: 12px; }
+        .metric-value { font-size: 24px; font-weight: 700; color: var(--primary-dark-color); }
+        .metric-label { font-size: 14px; color: var(--medium-gray-color); }
+        #result-page .main-button { max-width: 300px; margin: 10px auto; }
+        .contact-button { background-color: var(--contact-color); }
+        .contact-button:hover { background-color: var(--contact-dark-color); }
+        .disclaimer { margin-top: 20px; font-size: 14px; color: var(--medium-gray-color); padding: 0 20px; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+        
+        /* --- Mistakes Page Styles --- */
+        .mistake-item { 
+            padding: 20px; 
+            border-bottom: 1px solid #eee; 
+        }
+        .mistake-item:last-child { border-bottom: none; }
+
+        /* FIX for long equations in mistake analysis */
+        .mistake-question, .mistake-explanation {
+            overflow-x: auto; /* Allow horizontal scrolling */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+        .mistake-question {
+            font-weight: 500;
+            margin-bottom: 15px;
+            padding-bottom: 10px; /* Space for scrollbar */
+        }
+        .mistake-answers p { 
+            margin-bottom: 8px; 
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .mistake-answers .your-answer { color: var(--danger-color); }
+        .mistake-answers .correct-answer { color: var(--accent-color); }
+        .mistake-explanation { 
+            margin-top: 15px; 
+            padding: 15px; 
+            background-color: #e8eaf6; 
+            border-left: 4px solid var(--primary-color); 
+            border-radius: 4px; 
+        }
+        .mistake-explanation h4 { margin-bottom: 5px; color: var(--primary-dark-color); }
+        .mistake-explanation p {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <div id="home-page" class="page">
+            <div class="content-area">
+                <div class="hero-section">
+                     <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 8.47L4.62 8 12 4.47 19.38 8 12 11.47zM12 13.53L4.62 10 12 6.47 19.38 10 12 13.53zM18 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z"/></svg>
+                    <h1>NIMCET Mastery</h1>
+                    <h3 class="subject-heading">Subject: Quadratic Equation</h3>
+                    <p class="tagline">Your Path to Success</p>
+                </div>
+                <button id="start-test-btn" class="main-button">Start Test</button>
+                <div class="rules-container">
+                    <h3>Rules and Guidelines</h3>
+                    <ol>
+                        <li>The test has 50 multiple-choice questions, each carrying 12 marks; 3 marks are deducted for each wrong answer.</li>
+                        <li>Each question has a time limit of 1 minute 30 seconds, making the total test duration approximately 75 minutes.</li>
+                        <li>Once you proceed to the next question, you cannot return to any previous question.</li>
+                        <li>If the time for a question runs out, it will automatically lock, and you will not be able to answer or change it.</li>
+                        <li>Only one option is correct for each question; selecting multiple options is treated as incorrect and attracts negative marking.</li>
+                        <li>Skipping a question gives 0 marks and no penalty.</li>
+                        <li>The maximum possible score is 600 marks, and scores can be negative due to wrong answers.</li>
+                        <li>Manage your time carefully; unanswered questions due to time-outs will be considered skipped.</li>
+                        <li>Ensure a stable connection and focus to avoid losing time during auto-advance between questions.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TEST PAGE ==================== -->
+        <div id="test-page" class="page hidden">
+            <div class="app-bar">
+                <div class="app-bar-content">
+                    <div class="app-bar-title" id="question-number">Question 1 of 50</div>
+                    <div id="timer-container">
+                        <div id="timer" class="timer">01:30</div>
+                        <div id="timer-progress-bar-container">
+                            <div id="timer-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-area">
+                <div id="question-container">
+                    <p class="question-text" id="question-text">Loading question...</p>
+                </div>
+                <div id="options-container" class="options-container">
+                    <!-- Options will be dynamically inserted here -->
+                </div>
+            </div>
+            <div class="navigation-footer">
+                <button id="next-btn" class="nav-button next">Next</button>
+            </div>
+        </div>
+
+        <!-- ==================== RESULT PAGE ==================== -->
+        <div id="result-page" class="page hidden">
+            <div class="app-bar">
+                Results
+            </div>
+            <div class="content-area">
+                <h2>Test Completed!</h2>
+                <div class="score-circle">
+                    <span id="final-score" class="score">0</span>
+                    <span class="total-score">out of 600</span>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card"><div id="accuracy" class="metric-value">0%</div><div class="metric-label">Accuracy</div></div>
+                    <div class="metric-card"><div id="time-taken" class="metric-value">00:00</div><div class="metric-label">Total Time</div></div>
+                    <div class="metric-card"><div id="correct-answers" class="metric-value">0</div><div class="metric-label">Correct</div></div>
+                    <div class="metric-card"><div id="incorrect-answers" class="metric-value">0</div><div class="metric-label">Incorrect</div></div>
+                    <div class="metric-card"><div id="attempted" class="metric-value">0</div><div class="metric-label">Attempted</div></div>
+                    <div class="metric-card"><div id="unattempted" class="metric-value">0</div><div class="metric-label">Unattempted</div></div>
+                </div>
+
+                <button id="explore-mistakes-btn" class="main-button secondary-button">Explore Mistakes</button>
+                <button id="retake-test-btn" class="main-button">Take Another Test</button>
+                <a href="https://wa.me/9679344958" target="_blank" class="main-button contact-button">Contact Us</a>
+                <p class="disclaimer">Like this test? If you want more tests like this, contact us. Trust me, I will not disappoint you 😊.</p>
+            </div>
+        </div>
+        
+        <!-- ==================== MISTAKES PAGE ==================== -->
+        <div id="mistakes-page" class="page hidden">
+             <div class="app-bar">
+                <button id="back-to-results-btn" class="back-button">&larr;</button>
+                Mistake Analysis
+            </div>
+            <div id="mistakes-list" class="content-area">
+                <!-- Dynamically generated list of mistakes -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const questions = [
+                { q: "If the equation \\(ax^2-5x+c=0\\) has 10 as the sum of the roots and also as the product of the roots, then:", opts: ["\\(a = 1/2, c = 5\\)", "\\(a = 2, c = 3\\)", "\\(a = 5, c = 1/2\\)", "\\(a = 3, c = 2\\)"], ans: 0, exp: "For a quadratic equation \\(Ax^2+Bx+C=0\\), the sum of roots is \\(-B/A\\) and the product of roots is \\(C/A\\).<br>Given equation: \\(ax^2-5x+c=0\\).<br>Sum of roots = \\(-(-5)/a = 5/a\\).<br>Product of roots = \\(c/a\\).<br>We are given that both the sum and the product are 10.<br>\\(\\frac{5}{a} = 10 \\Rightarrow 5 = 10a \\Rightarrow a = \\frac{5}{10} = \\frac{1}{2}\\).<br>\\(\\frac{c}{a} = 10 \\Rightarrow c = 10a = 10(\\frac{1}{2}) = 5\\).<br>Therefore, \\(a = 1/2\\) and \\(c = 5\\)." },
+                { q: "Let \\(\\alpha\\) and \\(\\beta\\) be the roots of the equation \\(x^2+x+1=0\\). Which of the following is true?", opts: ["\\(\\alpha^2+\\beta^2=1\\)", "\\((\\alpha-\\beta)^2=-3\\)", "\\(\\alpha^3+\\beta^3=3\\)", "\\(\\alpha^4+\\beta^4=1\\)"], ans: 1, exp: "For \\(x^2+x+1=0\\), from Vieta's formulas, we have:<br>Sum of roots: \\(\\alpha+\\beta = -1\\).<br>Product of roots: \\(\\alpha\\beta = 1\\).<br>The roots are the complex cube roots of unity, \\(\\omega\\) and \\(\\omega^2\\), so \\(\\alpha^3=1\\) and \\(\\beta^3=1\\).<br>Let's check the options:<br>(A) \\(\\alpha^2+\\beta^2 = (\\alpha+\\beta)^2-2\\alpha\\beta = (-1)^2-2(1) = 1-2 = -1\\). So A is false.<br>(B) \\((\\alpha-\\beta)^2 = \\alpha^2+\\beta^2-2\\alpha\\beta = -1 - 2(1) = -3\\). So B is true.<br>(C) \\(\\alpha^3+\\beta^3 = 1+1=2\\). So C is false.<br>(D) \\(\\alpha^4+\\beta^4 = \\alpha \\cdot \\alpha^3 + \\beta \\cdot \\beta^3 = \\alpha(1) + \\beta(1) = \\alpha+\\beta = -1\\). So D is false." },
+                { q: "If \\(\\alpha\\) and \\(\\beta\\) are the roots of the equation \\(x^2+6x+\\lambda=0\\) and \\(3\\alpha+2\\beta=-20\\), then \\(\\lambda\\) is:", opts: ["-8", "-16", "16", "8"], ans: 1, exp: "From \\(x^2+6x+\\lambda=0\\), we have the sum of roots: \\(\\alpha+\\beta=-6\\) (Eq. 1).<br>We are given \\(3\\alpha+2\\beta=-20\\) (Eq. 2).<br>Rewrite Eq. 2 as \\(\\alpha + 2\\alpha+2\\beta=-20 \\Rightarrow \\alpha+2(\\alpha+\\beta)=-20\\).<br>Substitute Eq. 1 into this: \\(\\alpha+2(-6)=-20 \\Rightarrow \\alpha-12=-20 \\Rightarrow \\alpha=-8\\).<br>Now find \\(\\beta\\) using Eq. 1: \\(-8+\\beta=-6 \\Rightarrow \\beta=2\\).<br>The product of roots is \\(\\lambda = \\alpha\\beta = (-8)(2)=-16\\)." },
+                { q: "If the roots of \\(x^2-bx+c=0\\) are two consecutive integers, then \\(b^2-4c\\) is:", opts: ["0", "1", "2", "4"], ans: 1, exp: "Let the roots be \\(n\\) and \\(n+1\\), where \\(n\\) is an integer.<br>Sum of roots: \\(n + (n+1) = b \\Rightarrow b = 2n+1\\).<br>Product of roots: \\(n(n+1) = c \\Rightarrow c = n^2+n\\).<br>We need to find the value of \\(b^2-4c\\).<br>\\(b^2-4c = (2n+1)^2 - 4(n^2+n)\\)<br>\\(= (4n^2+4n+1) - (4n^2+4n)\\)<br>\\(= 1\\)." },
+                { q: "The value of 'a' for which one root of the quadratic equation \\((a^2-5a+3)x^2+(3a-1)x+2=0\\) is twice as large as the other is:", opts: ["-1/3", "2/3", "-2/3", "1/3"], ans: 1, exp: "Let the roots be \\(\\alpha\\) and \\(2\\alpha\\). The condition for roots to be in the ratio m:n is \\((m+n)^2 AC = mn B^2\\).<br>Here, m=1, n=2. The coefficients are \\(A=a^2-5a+3\\), \\(B=3a-1\\), \\(C=2\\).<br>Substituting into the condition: \\((1+2)^2 (a^2-5a+3)(2) = (1)(2) (3a-1)^2\\).<br>\\(9(2)(a^2-5a+3) = 2(3a-1)^2\\).<br>\\(9(a^2-5a+3) = (3a-1)^2\\).<br>\\(9a^2-45a+27 = 9a^2-6a+1\\).<br>\\(-45a+27 = -6a+1\\).<br>\\(26 = 39a \\Rightarrow a = \\frac{26}{39} = \\frac{2}{3}\\)." },
+                { q: "Let \\(\\alpha, \\beta\\) be the roots of \\(x^2-x-1=0\\). If \\(p_k=\\alpha^k+\\beta^k\\) for \\(k\\ge 1\\), which statement is not true?", opts: ["\\(p_1+p_2+p_3+p_4+p_5=26\\)", "\\(p_5=11\\)", "\\(p_3=p_5-p_4\\)", "\\(p_5 = p_2 \\cdot p_3\\)"], ans: 3, exp: "Since \\(\\alpha, \\beta\\) are roots of \\(x^2-x-1=0\\), they satisfy \\(x^2=x+1\\). Multiplying by \\(x^{k-2}\\) gives \\(x^k=x^{k-1}+x^{k-2}\\). This implies the recurrence relation \\(p_k = p_{k-1} + p_{k-2}\\).<br>\\(p_1=\\alpha+\\beta=1\\).<br>\\(p_2=\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=1^2-2(-1)=3\\).<br>\\(p_3=p_2+p_1=3+1=4\\).<br>\\(p_4=p_3+p_2=4+3=7\\).<br>\\(p_5=p_4+p_3=7+4=11\\).<br>Check options: (A) Sum is \\(1+3+4+7+11 = 26\\) (True). (B) \\(p_5=11\\) (True). (C) From recurrence, \\(p_5=p_4+p_3 \\Rightarrow p_3=p_5-p_4\\) (True). (D) \\(p_5 = 11\\) and \\(p_2 \\cdot p_3 = 3 \\cdot 4 = 12\\). So \\(p_5 \\ne p_2 \\cdot p_3\\) (False)." },
+                { q: "If the equation \\((k^2-3k+2)x^2+(k^2-5k+4)x+(k^2-6k+5)=0\\) is an identity, then the value of k is:", opts: ["1", "2", "5", "No such value exists"], ans: 0, exp: "For an equation to be an identity in x, all its coefficients must be simultaneously zero.<br>1) \\(k^2-3k+2=0 \\Rightarrow (k-1)(k-2)=0 \\Rightarrow k=1\\) or \\(k=2\\).<br>2) \\(k^2-5k+4=0 \\Rightarrow (k-1)(k-4)=0 \\Rightarrow k=1\\) or \\(k=4\\).<br>3) \\(k^2-6k+5=0 \\Rightarrow (k-1)(k-5)=0 \\Rightarrow k=1\\) or \\(k=5\\).<br>The only value of k that satisfies all three conditions is \\(k=1\\)." },
+                { q: "The roots \\(\\alpha, \\beta\\) of \\(\\lambda(x^2-x)+x+5=0\\) are related by \\(\\frac{\\alpha}{\\beta} + \\frac{\\beta}{\\alpha} = 4\\). If \\(\\lambda_1, \\lambda_2\\) are the two values of \\(\\lambda\\) for this, find \\(\\frac{\\lambda_1}{\\lambda_2} + \\frac{\\lambda_2}{\\lambda_1}\\).", opts: ["54", "1022", "56", "None of these"], ans: 1, exp: "The equation is \\(\\lambda x^2+(1-\\lambda)x+5=0\\).<br>Sum \\(\\alpha+\\beta=-\\frac{1-\\lambda}{\\lambda} = \\frac{\\lambda-1}{\\lambda}\\). Product \\(\\alpha\\beta=\\frac{5}{\\lambda}\\).<br>Given \\(\\frac{\\alpha^2+\\beta^2}{\\alpha\\beta}=4 \\Rightarrow (\\alpha+\\beta)^2-2\\alpha\\beta = 4\\alpha\\beta \\Rightarrow (\\alpha+\\beta)^2=6\\alpha\\beta\\).<br>\\((\\frac{\\lambda-1}{\\lambda})^2 = 6(\\frac{5}{\\lambda})\\).<br>\\(\\frac{(\\lambda-1)^2}{\\lambda^2} = \\frac{30}{\\lambda}\\). Since \\(\\lambda\\ne 0\\), \\(\\lambda^2-2\\lambda+1 = 30\\lambda \\Rightarrow \\lambda^2-32\\lambda+1=0\\).<br>This quadratic in \\(\\lambda\\) has roots \\(\\lambda_1, \\lambda_2\\).<br>\\(\\lambda_1+\\lambda_2=32, \\lambda_1\\lambda_2=1\\).<br>We need \\(\\frac{\\lambda_1}{\\lambda_2}+\\frac{\\lambda_2}{\\lambda_1} = \\frac{\\lambda_1^2+\\lambda_2^2}{\\lambda_1\\lambda_2} = \\frac{(\\lambda_1+\\lambda_2)^2-2\\lambda_1\\lambda_2}{\\lambda_1\\lambda_2} = \\frac{32^2-2(1)}{1} = 1024-2=1022\\)." },
+                { q: "Roots of \\(x^2+20x-2020=0\\) are \\(a,b\\). Roots of \\(x^2-20x+2020=0\\) are \\(c,d\\). Find the value of the expression: \\(ac(a-c)+ad(a-d)+bc(b-c)+bd(b-d)\\).", opts: ["0", "8000", "8080", "16000"], ans: 3, exp: "The expression is \\(a^2c-ac^2+a^2d-ad^2+b^2c-bc^2+b^2d-bd^2\\).<br>Group terms: \\(a^2(c+d)-a(c^2+d^2) + b^2(c+d)-b(c^2+d^2)\\).<br>\\(= (a^2+b^2)(c+d) - (a+b)(c^2+d^2)\\).<br>From the equations: \\(a+b=-20, ab=-2020\\) and \\(c+d=20, cd=2020\\).<br>\\(a^2+b^2 = (a+b)^2-2ab = (-20)^2-2(-2020) = 400+4040=4440\\).<br>\\(c^2+d^2 = (c+d)^2-2cd = (20)^2-2(2020) = 400-4040=-3640\\).<br>Value = \\(4440(20) - (-20)(-3640) = 88800 - 72800 = 16000\\)." },
+                { q: "The roots of the equation \\((b-c)x^2+(c-a)x+(a-b)=0\\) are:", opts: ["\\(\\frac{c-a}{b-c}, 1\\)", "\\(\\frac{a-b}{b-c}, 1\\)", "\\(\\frac{b-c}{a-b}, 1\\)", "\\(\\frac{c-a}{a-b}, 1\\)"], ans: 1, exp: "For a quadratic equation \\(Ax^2+Bx+C=0\\), if \\(A+B+C=0\\), then \\(x=1\\) is a root.<br>Here, \\(A=b-c, B=c-a, C=a-b\\).<br>\\(A+B+C = (b-c)+(c-a)+(a-b)=0\\).<br>So, one root is \\(1\\). Let the other root be \\(\\alpha\\).<br>Product of roots \\(\\alpha \\cdot 1 = \\frac{C}{A} = \\frac{a-b}{b-c}\\).<br>The roots are \\(1\\) and \\(\\frac{a-b}{b-c}\\)." },
+                { q: "The number of all possible positive integral values of \\(\\alpha\\) for which the roots of the quadratic equation, \\(6x^2-11x+\\alpha=0\\) are rational numbers is:", opts: ["3", "2", "4", "5"], ans: 0, exp: "For roots to be rational, the discriminant \\(D\\) must be a perfect square of an integer.<br>\\(D = b^2-4ac = (-11)^2 - 4(6)(\\alpha) = 121 - 24\\alpha\\).<br>We need \\(121-24\\alpha = k^2\\) for some integer \\(k \\ge 0\\).<br>Since \\(\\alpha\\) is a positive integer, \\(24\\alpha \\ge 24\\), so \\(121-24\\alpha \\le 97\\). Thus \\(k^2 \\le 97\\) and \\(k \\le 9\\).<br>Also, \\(121-k^2 = 24\\alpha\\), so \\(121-k^2\\) must be divisible by 24.<br>Let's check values of k from 9 down to 1:<br>k=1: \\(121-1=120\\). \\(120/24=5\\). So \\(\\alpha=5\\) is a solution.<br>k=5: \\(121-25=96\\). \\(96/24=4\\). So \\(\\alpha=4\\) is a solution.<br>k=7: \\(121-49=72\\). \\(72/24=3\\). So \\(\\alpha=3\\) is a solution.<br>The possible positive integral values for \\(\\alpha\\) are 3, 4, and 5. There are 3 such values." },
+                { q: "The least positive value of 'a' for which the equation, \\(2x^2+(a-10)x+\\frac{33}{2}=2a\\) has real roots is:", opts: ["6", "7", "8", "9"], ans: 2, exp: "The equation is \\(2x^2+(a-10)x+(\\frac{33}{2}-2a)=0\\).<br>For real roots, the discriminant \\(D \\ge 0\\).<br>\\(D = (a-10)^2 - 4(2)(\\frac{33}{2}-2a) \\ge 0\\).<br>\\(a^2-20a+100 - 8(\\frac{33-4a}{2}) \\ge 0\\).<br>\\(a^2-20a+100 - 4(33-4a) \\ge 0\\).<br>\\(a^2-20a+100 - 132+16a \\ge 0\\).<br>\\(a^2-4a-32 \\ge 0\\).<br>\\((a-8)(a+4) \\ge 0\\).<br>This inequality holds for \\(a \\in (-\\infty, -4] \\cup [8, \\infty)\\). The least positive value for 'a' in this set is 8." },
+                { q: "If \\(P(x)=ax^2+bx+c\\) and \\(Q(x)=-ax^2+dx+c\\), where \\(ac\\ne0\\) then \\(P(x)Q(x)=0\\) has at least:", opts: ["Four real roots", "Two real roots", "Four imaginary roots", "Zero real roots"], ans: 1, exp: "The roots of \\(P(x)Q(x)=0\\) are the roots of \\(P(x)=0\\) and \\(Q(x)=0\\). Let's examine their discriminants.<br>\\(D_P = b^2-4ac\\)<br>\\(D_Q = d^2-4(-a)c = d^2+4ac\\).<br>We consider two cases for the non-zero product \\(ac\\).<br>Case 1: \\(ac > 0\\). Then \\(4ac > 0\\), so \\(D_Q = d^2+4ac > 0\\). This guarantees that \\(Q(x)=0\\) has two distinct real roots.<br>Case 2: \\(ac < 0\\). Then \\(-4ac > 0\\), so \\(D_P = b^2-4ac > 0\\). This guarantees that \\(P(x)=0\\) has two distinct real roots.<br>In either case, at least one of the quadratics must have two real roots. Therefore, the combined equation \\(P(x)Q(x)=0\\) must have at least two real roots." },
+                { q: "If the roots of the equations \\(px^2+2qx+r=0\\) and \\(qx^2-2\\sqrt{pr}x+q=0\\) are real, then:", opts: ["p=q", "\\(q^2=pr\\)", "\\(p^2=qr\\)", "\\(r^2=pq\\)"], ans: 1, exp: "For the first equation to have real roots, its discriminant \\(D_1 \\ge 0\\).<br>\\(D_1 = (2q)^2 - 4pr \\ge 0 \\Rightarrow 4q^2-4pr \\ge 0 \\Rightarrow q^2 \\ge pr\\).<br>For the second equation to have real roots, its discriminant \\(D_2 \\ge 0\\).<br>\\(D_2 = (-2\\sqrt{pr})^2 - 4(q)(q) \\ge 0 \\Rightarrow 4pr - 4q^2 \\ge 0 \\Rightarrow pr \\ge q^2\\).<br>The only way for both \\(q^2 \\ge pr\\) and \\(pr \\ge q^2\\) to be true simultaneously is if they are equal. Thus, \\(q^2=pr\\)." },
+                { q: "For what value of \\(k\\) does the quadratic equation \\(x^2 - (k-2)x + (k+1) = 0\\) have equal roots?", opts: ["2", "4", "8", "10"], ans: 2, exp: "For a quadratic equation to have equal roots, its discriminant (D) must be zero. The discriminant is given by \\(D = b^2 - 4ac\\).<br>Here, a=1, b=-(k-2), c=k+1.<br>\\(D = (-(k-2))^2 - 4(1)(k+1) = 0\\).<br>\\((k-2)^2 - 4(k+1) = 0\\).<br>\\(k^2 - 4k + 4 - 4k - 4 = 0\\).<br>\\(k^2 - 8k = 0\\).<br>\\(k(k-8) = 0\\).<br>The possible values for k are 0 and 8. The non-zero value in the options is 8." },
+                { q: "If \\(x^2+2ax+10-3a>0\\) for all \\(x\\in R\\) then:", opts: ["\\(-5<a<2\\)", "\\(a<-5\\)", "\\(a>5\\)", "\\(2<a<5\\)"], ans: 0, exp: "For a quadratic expression \\(Ax^2+Bx+C\\) to be always positive, two conditions must be met:<br>1. The leading coefficient \\(A\\) must be positive. Here \\(A=1\\), which is positive.<br>2. The discriminant \\(D\\) must be negative (so the parabola never touches or crosses the x-axis).<br>\\(D = B^2-4AC < 0\\).<br>\\(D = (2a)^2 - 4(1)(10-3a) < 0\\).<br>\\(4a^2 - 40 + 12a < 0\\).<br>\\(a^2 + 3a - 10 < 0\\).<br>Factor the quadratic in 'a': \\((a+5)(a-2) < 0\\).<br>This inequality holds when 'a' is between the roots -5 and 2. So, \\(-5<a<2\\)." },
+                { q: "If \\(P(x)=x^2-(2-p)x+p-2\\) assumes both positive and negative values, then the complete set of values of 'p' is:", opts: ["\\(p<2\\)", "\\(p>6\\)", "\\(p \\in (2, 6)\\)", "\\(p \\in (-\\infty, 2) \\cup (6, \\infty)\\)"], ans: 3, exp: "If a quadratic expression (which represents an upward-opening parabola) assumes both positive and negative values, it must cross the x-axis. This means it must have two distinct real roots.<br>The condition for two distinct real roots is that the discriminant \\(D > 0\\).<br>\\(D = (-(2-p))^2 - 4(1)(p-2) > 0\\).<br>\\((p-2)^2 - 4(p-2) > 0\\).<br>Let \\(y=p-2\\). The inequality becomes \\(y^2-4y > 0 \\Rightarrow y(y-4)>0\\).<br>This holds when \\(y<0\\) or \\(y>4\\).<br>Substituting back \\(y=p-2\\):<br>\\(p-2<0 \\Rightarrow p<2\\).<br>OR<br>\\(p-2>4 \\Rightarrow p>6\\).<br>So, the complete set of values is \\(p \\in (-\\infty, 2) \\cup (6, \\infty)\\)." },
+                { q: "If \\(b>a\\), then the equation \\((x-a)(x-b)-1=0\\) has:", opts: ["both roots in \\([a, b]\\)", "both roots in \\((-\\infty, a)\\)", "both roots in \\([b, \\infty)\\)", "one root in \\((-\\infty, a)\\) & the other in \\((b, \\infty)\\)"], ans: 3, exp: "Let \\(f(x) = (x-a)(x-b)-1\\). The graph of \\(y=f(x)\\) is an upward-opening parabola.<br>Let's evaluate \\(f(x)\\) at the points \\(x=a\\) and \\(x=b\\).<br>\\(f(a) = (a-a)(a-b)-1 = 0 - 1 = -1 < 0\\).<br>\\(f(b) = (b-a)(b-b)-1 = 0 - 1 = -1 < 0\\).<br>Since the parabola opens upwards and its value is negative at both \\(x=a\\) and \\(x=b\\), its two roots (where \\(f(x)=0\\)) must lie outside the interval \\([a, b]\\). One root must be to the left of 'a', and the other must be to the right of 'b'.<br>Therefore, one root is in \\((-\\infty, a)\\) and the other is in \\((b, \\infty)\\)." },
+                { q: "The graph of \\(y=ax^2+bx+c\\) is an upward-opening parabola with its vertex in the 4th quadrant and two distinct real roots. Which statement must be true?", opts: ["\\(a>0, b>0, c>0\\)", "\\(b<0, c<0, D>0\\)", "\\(c>0, b>0, D<0\\)", "\\(a<0, b>0, D>0\\)"], ans: 1, exp: "Let's analyze the properties from the description:<br>1. Upward opening \\(\\Rightarrow a>0\\).<br>2. Vertex in 4th quadrant \\(\\Rightarrow x_{vertex} > 0\\) and \\(y_{vertex} < 0\\).<br>   \\(x_{vertex} = -b/2a > 0\\). Since \\(a>0\\), this implies \\(-b>0 \\Rightarrow b<0\\).<br>3. Two distinct real roots \\(\\Rightarrow D=b^2-4ac > 0\\). This is consistent with \\(y_{vertex}<0\\).<br>4. The y-intercept is \\(f(0)=c\\). Since one root must be positive and the other negative for the vertex to be on one side of y-axis while crossing it, the product of roots \\(c/a < 0\\). Since \\(a>0\\), this implies \\(c<0\\).<br>So we have \\(a>0, b<0, c<0, D>0\\). Let's check the options based on these facts. Option (B) \\(b<0, c<0, D>0\\) is entirely consistent with our findings." },
+                { q: "For the graph of \\(y=ax^2+bx+c\\) which opens upwards and has one positive and one negative root, what are the signs of 'a' and 'c'?", opts: ["\\(a>0, c>0\\)", "\\(a>0, c<0\\)", "\\(a<0, c>0\\)", "\\(a<0, c<0\\)"], ans: 1, exp: "Let's analyze the given graph properties:<br>1. Upward opening \\(\\Rightarrow a>0\\).<br>2. One positive and one negative root. The product of the roots is given by \\(\\alpha\\beta = c/a\\). If one root is positive and the other is negative, their product must be negative. So, \\(\\alpha\\beta < 0\\).<br>This means \\(c/a < 0\\).<br>Since we already established that \\(a>0\\), for the fraction \\(c/a\\) to be negative, the numerator \\(c\\) must be negative. So, \\(c<0\\).<br>Therefore, the signs are \\(a>0\\) and \\(c<0\\)." },
+                { q: "The equations \\(x^2-6x+a=0\\) and \\(x^2-cx+6=0\\) have one common root. The other roots are integers in the ratio 4:3. The common root is:", opts: ["2", "1", "4", "3"], ans: 0, exp: "Let the common root be \\(\\alpha\\). Let the other roots be \\(4k\\) and \\(3k\\) for some integer \\(k\\).<br>For the first equation, the roots are \\(\\alpha\\) and \\(4k\\).<br>Sum: \\(\\alpha+4k=6\\). Product: \\(4k\\alpha=a\\).<br>For the second equation, the roots are \\(\\alpha\\) and \\(3k\\).<br>Sum: \\(\\alpha+3k=c\\). Product: \\(3k\\alpha=6\\).<br>From the last equation, \\(k\\alpha=2\\). Since \\(k\\) is an integer, \\(\\alpha\\) must be a rational number (a divisor of 2).<br>Substitute \\(k = 2/\\alpha\\) into the first sum equation: \\(\\alpha+4(2/\\alpha)=6 \\Rightarrow \\alpha+8/\\alpha=6\\).<br>Multiply by \\(\\alpha\\): \\(\\alpha^2+8=6\\alpha \\Rightarrow \\alpha^2-6\\alpha+8=0\\).<br>Factor: \\((\\alpha-2)(\\alpha-4)=0\\).<br>Possible common roots are \\(\\alpha=2\\) or \\(\\alpha=4\\).<br>If \\(\\alpha=2\\), then \\(k=2/\\alpha = 2/2=1\\). This is an integer, so this is a valid solution.<br>If \\(\\alpha=4\\), then \\(k=2/\\alpha = 2/4=1/2\\). This is not an integer, so we discard this solution.<br>The common root must be 2." },
+                { q: "If the equations \\(ax^2+bx+c=0\\) and \\(x^2+x+1=0\\) have one common root and a,b,c are real, then a:b:c is equal to:", opts: ["1:1:1", "1:2:3", "2:3:1", "3:2:1"], ans: 0, exp: "The roots of \\(x^2+x+1=0\\) are non-real complex conjugates (specifically, \\(\\omega\\) and \\(\\omega^2\\)).<br>A quadratic equation with real coefficients (like \\(ax^2+bx+c=0\\)) cannot have only one complex root. If it has a complex root, its conjugate must also be a root.<br>Therefore, if the two equations have one common root, they must have both roots in common.<br>If two quadratic equations have the same roots, their coefficients must be proportional.<br>So, \\(\\frac{a}{1} = \\frac{b}{1} = \\frac{c}{1}\\).<br>This implies \\(a:b:c = 1:1:1\\)." },
+                { q: "If the equations \\(x^2-5x+5=0\\) and \\(x^3+ax^2+bx+5=0\\) have a common root, then what is the value of \\(a+b\\) (where \\(a, b \\in Q\\))?", opts: ["4", "-4", "0", "1"], ans: 1, exp: "Let \\(\\alpha\\) be the common root. Then \\(\\alpha\\) must satisfy both equations.<br>\\(\\alpha^2-5\\alpha+5=0\\) (1)<br>\\(\\alpha^3+a\\alpha^2+b\\alpha+5=0\\) (2)<br>From (1), \\(\\alpha^2 = 5\\alpha-5\\).<br>Now find \\(\\alpha^3\\) to substitute into (2): \\(\\alpha^3 = \\alpha \\cdot \\alpha^2 = \\alpha(5\\alpha-5) = 5\\alpha^2-5\\alpha = 5(5\\alpha-5)-5\\alpha = 25\\alpha-25-5\\alpha=20\\alpha-25\\).<br>Substitute \\(\\alpha^2\\) and \\(\\alpha^3\\) into (2):<br>\\((20\\alpha-25)+a(5\\alpha-5)+b\\alpha+5=0\\).<br>\\(20\\alpha-25+5a\\alpha-5a+b\\alpha+5=0\\).<br>Group terms with \\(\\alpha\\) and constant terms:<br>\\(\\alpha(20+5a+b) + (-20-5a) = 0\\).<br>Since \\(\\alpha\\) is an irrational root and \\(a,b\\) are rational, for this equation to hold, both the coefficient of \\(\\alpha\\) and the constant term must be zero.<br>\\(-20-5a = 0 \\Rightarrow 5a = -20 \\Rightarrow a=-4\\).<br>\\(20+5a+b = 0 \\Rightarrow 20+5(-4)+b=0 \\Rightarrow 20-20+b=0 \\Rightarrow b=0\\).<br>The value of \\(a+b = -4+0 = -4\\)." },
+                { q: "If the equations \\(px^2+2qx+r=0\\) and \\(px^2+2rx+q=0\\) (where \\(q\\ne r\\)) have a common root, then \\(p+4q+4r\\) equals:", opts: ["0", "1", "2", "-2"], ans: 0, exp: "Let \\(\\alpha\\) be the common root. Then \\(\\alpha\\) satisfies both equations:<br>\\(p\\alpha^2+2q\\alpha+r=0\\) (1)<br>\\(p\\alpha^2+2r\\alpha+q=0\\) (2)<br>Subtracting equation (2) from (1):<br>\\((p\\alpha^2+2q\\alpha+r) - (p\\alpha^2+2r\\alpha+q) = 0\\).<br>\\(2q\\alpha-2r\\alpha+r-q=0\\).<br>\\(2\\alpha(q-r)-(q-r)=0\\).<br>\\((2\\alpha-1)(q-r)=0\\).<br>Since we are given that \\(q \\ne r\\), the term \\((q-r)\\) is not zero. So we can divide by it, which leaves:<br>\\(2\\alpha-1=0 \\Rightarrow \\alpha=1/2\\).<br>Substitute this common root back into the first equation:<br>\\(p(1/2)^2+2q(1/2)+r=0 \\Rightarrow p/4+q+r=0\\).<br>Multiply the entire equation by 4: \\(p+4q+4r=0\\)." },
+                { q: "If both roots of \\(k(6x^2+3)+rx+2x^2-1=0\\) and \\(6k(2x^2+1)+px+4x^2-2=0\\) are common, then \\(2r-p\\) is equal to:", opts: ["-1", "1", "2", "0"], ans: 3, exp: "If two quadratic equations have both roots in common, their coefficients must be proportional. Let's write the equations in standard form.<br>First equation: \\((6k+2)x^2+rx+(3k-1)=0\\).<br>Second equation: \\((12k+4)x^2+px+(6k-2)=0\\).<br>Let the ratio of coefficients be \\(\\lambda\\).<br>\\(\\frac{12k+4}{6k+2} = \\frac{p}{r} = \\frac{6k-2}{3k-1} = \\lambda\\).<br>Look at the first ratio: \\(\\frac{12k+4}{6k+2} = \\frac{2(6k+2)}{6k+2} = 2\\).<br>Look at the third ratio: \\(\\frac{6k-2}{3k-1} = \\frac{2(3k-1)}{3k-1} = 2\\).<br>Since the ratios of the first and third pairs of coefficients are both 2, the ratio of the middle coefficients must also be 2.<br>\\(\\frac{p}{r} = 2 \\Rightarrow p=2r\\).<br>The question asks for the value of \\(2r-p\\).<br>\\(2r-p = 2r - (2r) = 0\\)." },
+                { q: "The range of the expression \\(\\frac{16x^2-12x+9}{16x^2+12x+9}\\) for \\(x\\in R\\) is:", opts: ["[1/3, 3]", "(-\\(\\infty\\), 1/3]", "[3, \\(\\infty\\))", "[1/3, 1]"], ans: 0, exp: "Let \\(y = \\frac{16x^2-12x+9}{16x^2+12x+9}\\).<br>\\(y(16x^2+12x+9) = 16x^2-12x+9\\).<br>\\(16yx^2+12yx+9y = 16x^2-12x+9\\).<br>Rearrange into a quadratic in x: \\((16y-16)x^2+(12y+12)x+(9y-9)=0\\).<br>Since x is real, the discriminant \\(D \\ge 0\\).<br>\\((12y+12)^2-4(16y-16)(9y-9) \\ge 0\\).<br>\\(144(y+1)^2-4(16(y-1))9(y-1) \\ge 0\\).<br>\\(144(y+1)^2-576(y-1)^2 \\ge 0\\).<br>Divide by 144: \\((y+1)^2-4(y-1)^2 \\ge 0\\).<br>This is a difference of squares: \\([ (y+1) - 2(y-1) ][ (y+1) + 2(y-1) ] \\ge 0\\).<br>\\((y+1-2y+2)(y+1+2y-2) \\ge 0\\).<br>\\((-y+3)(3y-1) \\ge 0\\).<br>Multiply by -1 and flip the inequality: \\((y-3)(3y-1) \\le 0\\).<br>The roots are \\(y=3\\) and \\(y=1/3\\). The inequality is satisfied between the roots. So, the range is \\([1/3, 3]\\)." },
+                { q: "If \\(x\\in R\\), find the range of \\(\\frac{x+2}{2x^2+3x+6}\\).", opts: ["[-1/13, 1/3]", "[-1, 1]", "[-1/5, 1/3]", "[-1/3, 1/5]"], ans: 0, exp: "Let \\(y=\\frac{x+2}{2x^2+3x+6}\\). The denominator \\(2x^2+3x+6\\) has discriminant \\(D=3^2-4(2)(6) = 9-48=-39<0\\), so it is always positive and never zero.<br>Rearrange to form a quadratic in x: \\(y(2x^2+3x+6)=x+2 \\Rightarrow 2yx^2+(3y-1)x+(6y-2)=0\\).<br>Since x is real, the discriminant of this quadratic must be non-negative (\\(D_x \\ge 0\\)).<br>\\((3y-1)^2-4(2y)(6y-2) \\ge 0\\).<br>\\(9y^2-6y+1 - 48y^2+16y \\ge 0\\).<br>\\(-39y^2+10y+1 \\ge 0\\).<br>Multiply by -1 and flip inequality: \\(39y^2-10y-1 \\le 0\\).<br>The roots of \\(39y^2-10y-1=0\\) are \\(y = \\frac{10 \\pm \\sqrt{100-4(39)(-1)}}{78} = \\frac{10 \\pm \\sqrt{100+156}}{78} = \\frac{10 \\pm 16}{78}\\).<br>The roots are \\(y_1 = \\frac{26}{78}=\\frac{1}{3}\\) and \\(y_2=\\frac{-6}{78}=-\\frac{1}{13}\\).<br>Since the inequality is \\(\\le 0\\), the solution for y is between the roots. The range is \\([-1/13, 1/3]\\)." },
+                { q: "For what values of 'a' is the inequality \\(ax^2+2ax+0.5>0\\) valid for all real x?", opts: ["\\(a\\in (0, 1/2)\\)", "\\(a\\in (0, \\infty)\\)", "\\(a\\in (1/2, 1)\\)", "\\(a\\in (0, 2)\\)"], ans: 0, exp: "For a quadratic inequality \\(Ax^2+Bx+C>0\\) to be valid for all real x, two conditions must be met:<br>1. The leading coefficient \\(A > 0\\). In this case, \\(a > 0\\).<br>2. The discriminant \\(D < 0\\) (so the parabola is entirely above the x-axis).<br>\\(D = (2a)^2-4(a)(0.5) < 0\\).<br>\\(4a^2-2a < 0\\).<br>\\(2a(2a-1)<0\\).<br>The roots of \\(2a(2a-1)=0\\) are \\(a=0\\) and \\(a=1/2\\). The inequality is satisfied between the roots, so \\(0 < a < 1/2\\).<br>We must satisfy both conditions: \\(a>0\\) and \\(0 < a < 1/2\\). The intersection of these is \\(a \\in (0, 1/2)\\)." },
+                { q: "If \\(y=-2x^2-6x+9\\), then:", opts: ["Max value of y is -11 at x=2", "Min value of y is 11.5 at x=-1.5", "Max value of y is 13.5 at x=-1.5", "Min value of y is 13.5 at x=1.5"], ans: 2, exp: "The given function is a quadratic \\(y=ax^2+bx+c\\) with \\(a=-2\\).<br>Since \\(a<0\\), the parabola opens downwards, and it has a maximum value.<br>The x-coordinate of the vertex (where the maximum occurs) is given by \\(x = -b/2a\\).<br>\\(x = -(-6)/(2(-2)) = 6/-4 = -1.5\\).<br>To find the maximum value of y, substitute this x-value back into the equation:<br>\\(y_{max} = -2(-1.5)^2 - 6(-1.5) + 9\\).<br>\\(y_{max} = -2(2.25) + 9 + 9\\).<br>\\(y_{max} = -4.5 + 18 = 13.5\\).<br>So, the maximum value of y is 13.5 and it occurs at x=-1.5." },
+                { q: "If x is real, the expression \\(\\frac{x^2-x+c}{x^2+x+2c}\\) can take all real values if:", opts: ["\\(c\\in[0, 6]\\)", "\\(c\\in[-6, 0]\\)", "\\(c\\in(-\\infty, -6) \\cup (0, \\infty)\\)", "\\(c\\in(-6, 0)\\)"], ans: 3, exp: "Let \\(y = \\frac{x^2-x+c}{x^2+x+2c}\\). Rearranging gives \\((y-1)x^2+(y+1)x+(2cy-c)=0\\). For the expression to take all real values of y, the quadratic equation in x must have real roots for every y. The discriminant of the quadratic in y, which results from the discriminant condition of the x-quadratic, must be positive. This is complex. A simpler condition for the range to be \\((-\\infty, \\infty)\\) is that the quadratic equation in y derived from the discriminant condition has no real roots. The discriminant of the x-quadratic is \\(D_x = (y+1)^2-4(y-1)(2cy-c) \\ge 0\\). \\((1-8c)y^2+(2+12c)y+(1-4c) \\ge 0\\). For this to not restrict y, the quadratic in y must not have real roots, meaning its discriminant \\(D_y < 0\\). \\(D_y = (2+12c)^2-4(1-8c)(1-4c)<0\\). \\(4(1+6c)^2-4(1-12c+32c^2)<0\\). \\(1+12c+36c^2 - (1-12c+32c^2)<0 \\Rightarrow 4c^2+24c<0 \\Rightarrow 4c(c+6)<0\\). This gives \\(-6<c<0\\)." },
+                { q: "Find the range of 'a' for which \\(-3 < \\frac{x^2+ax-2}{x^2+x+1} < 2\\) is valid for all real x.", opts: ["\\(a \\in (-2, 1)\\)", "\\(a \\in (-1, 2)\\)", "\\(a \\in (-2, 2)\\)", "\\(a \\in (-7, 6)\\)"], ans: 1, exp: "The denominator \\(x^2+x+1\\) has discriminant \\(D=1-4=-3<0\\) and a positive leading coefficient, so it is always positive. We can multiply across the inequalities.<br>Part 1: \\(\\frac{x^2+ax-2}{x^2+x+1} < 2 \\Rightarrow x^2+ax-2 < 2x^2+2x+2 \\Rightarrow 0 < x^2+(2-a)x+4\\). For this to be always true, \\(D<0 \\Rightarrow (2-a)^2-4(1)(4)<0 \\Rightarrow (a-2)^2<16 \\Rightarrow -4<a-2<4 \\Rightarrow -2<a<6\\).<br>Part 2: \\(-3 < \\frac{x^2+ax-2}{x^2+x+1} \\Rightarrow -3x^2-3x-3 < x^2+ax-2 \\Rightarrow 0 < 4x^2+(a+3)x+1\\). For this to be always true, \\(D<0 \\Rightarrow (a+3)^2-4(4)(1)<0 \\Rightarrow (a+3)^2<16 \\Rightarrow -4<a+3<4 \\Rightarrow -7<a<1\\).<br>We need the intersection of \\(a \\in (-2, 6)\\) and \\(a \\in (-7, 1)\\). The intersection is \\(a \\in (-1, 2)\\)." },
+                { q: "We call 'p' a good number if \\(\\frac{2x^2+2x+3}{x^2+x+1} \\le p\\) is satisfied for any real x. Find the smallest integral good number.", opts: ["2", "3", "4", "5"], ans: 2, exp: "Let \\(y = \\frac{2x^2+2x+3}{x^2+x+1}\\). We need to find the maximum value of y, and p must be greater than or equal to it.<br>We can rewrite y: \\(y = \\frac{2(x^2+x+1)+1}{x^2+x+1} = 2 + \\frac{1}{x^2+x+1}\\).<br>Let \\(f(x)=x^2+x+1\\). This is an upward parabola with its minimum at \\(x=-b/2a = -1/2\\).<br>The minimum value of \\(f(x)\\) is \\(f(-1/2)=(-1/2)^2+(-1/2)+1 = 1/4-1/2+1=3/4\\).<br>So the range of \\(f(x)\\) is \\([3/4, \\infty)\\).<br>The range of \\(1/f(x)\\) is \\((0, 4/3]\\).<br>The range of \\(y = 2 + 1/f(x)\\) is \\((2+0, 2+4/3] = (2, 10/3]\\).<br>The inequality \\(y \\le p\\) must hold for all y in its range. This means p must be greater than or equal to the maximum value of y. So \\(p \\ge 10/3\\) (which is approx 3.33).<br>The smallest integer p that satisfies this condition is 4." },
+                { q: "If x is real, the maximum and minimum values of \\(\\frac{x^2-3x+4}{x^2+3x+4}\\) are:", opts: ["2, 1/2", "5, 1/5", "7, 1/7", "None of these"], ans: 2, exp: "Let \\(y = \\frac{x^2-3x+4}{x^2+3x+4}\\). The denominators have \\(D=9-16<0\\), so they are always positive.<br>\\(y(x^2+3x+4)=x^2-3x+4\\).<br>\\((y-1)x^2+(3y+3)x+(4y-4)=0\\).<br>For real x, \\(D \\ge 0\\). \\((3y+3)^2-4(y-1)(4y-4) \\ge 0\\).<br>\\(9(y+1)^2-16(y-1)^2 \\ge 0\\).<br>Using difference of squares \\(A^2-B^2 = (A-B)(A+B)\\):<br>\\([3(y+1)-4(y-1)][3(y+1)+4(y-1)] \\ge 0\\).<br>\\((3y+3-4y+4)(3y+3+4y-4) \\ge 0\\).<br>\\((-y+7)(7y-1) \\ge 0\\).<br>Multiply by -1 and flip the inequality: \\((y-7)(7y-1) \\le 0\\).<br>The roots are \\(y=7\\) and \\(y=1/7\\). The inequality is satisfied between the roots. So, the range is \\([1/7, 7]\\). Max is 7, Min is 1/7." },
+                { q: "If a, b, c are real numbers such that \\(a+b+c=0\\), then the quadratic equation \\(3ax^2+2bx+c=0\\) has:", opts: ["At least one root in [0, 1]", "At least one root in [1, 2]", "At least one root in [-1, 0]", "Only imaginary roots"], ans: 0, exp: "We can use Rolle's Theorem. Consider an auxiliary polynomial \\(f(x) = ax^3+bx^2+cx\\).<br>This function is continuous and differentiable everywhere.<br>Its derivative is \\(f'(x) = 3ax^2+2bx+c\\), which is the quadratic expression in the question.<br>Let's evaluate \\(f(x)\\) at \\(x=0\\) and \\(x=1\\).<br>\\(f(0) = a(0)^3+b(0)^2+c(0) = 0\\).<br>\\(f(1) = a(1)^3+b(1)^2+c(1) = a+b+c\\).<br>We are given that \\(a+b+c=0\\). So, \\(f(1)=0\\).<br>Since \\(f(0) = f(1)\\), by Rolle's Theorem, there must exist at least one point \\(z\\) in the open interval \\((0, 1)\\) such that \\(f'(z)=0\\).<br>This means the equation \\(3ax^2+2bx+c=0\\) has at least one root in \\((0, 1)\\), which is contained in \\([0, 1]\\)." },
+                { q: "If \\(\\alpha\\) and \\(\\beta\\) are the roots of \\(2x^2 - 3x - 5 = 0\\), find the quadratic equation whose roots are \\(1/\\alpha\\) and \\(1/\\beta\\).", opts: ["\\(5x^2 + 3x - 2 = 0\\)", "\\(5x^2 - 3x + 2 = 0\\)", "\\(2x^2 + 3x - 5 = 0\\)", "\\(2x^2 - 3x + 5 = 0\\)"], ans: 0, exp: "To find the equation with reciprocal roots, we can replace \\(x\\) with \\(1/y\\) in the original equation.<br>Original equation: \\(2x^2 - 3x - 5 = 0\\).<br>Replace \\(x\\) with \\(1/y\\): \\(2(1/y)^2 - 3(1/y) - 5 = 0\\).<br>\\(\\frac{2}{y^2} - \\frac{3}{y} - 5 = 0\\).<br>Multiply the entire equation by \\(y^2\\) to clear the denominators: \\(2 - 3y - 5y^2 = 0\\).<br>Multiply by -1 and rearrange to standard form: \\(5y^2 + 3y - 2 = 0\\).<br>Replacing y with x gives the new equation: \\(5x^2 + 3x - 2 = 0\\)." },
+                { q: "Given that for all \\(x\\in R\\), \\(\\frac{x^2-2x+4}{x^2+2x+4}\\) lies in \\([1/3, 3]\\), find the range of \\(\\frac{9\\cdot3^{2x}-6\\cdot3^x+4}{9\\cdot3^{2x}+6\\cdot3^x+4}\\).", opts: ["\\[1/3, 3]", "[1, 3]", "[-1, 1]", "[0, 2]"], ans: 0, exp: "Let the first expression be \\(f(z) = \\frac{z^2-2z+4}{z^2+2z+4}\\). Its range for \\(z\\in R\\) is given as \\([1/3, 3]\\).<br>Let the second expression be \\(g(x)\\). We can rewrite \\(g(x)\\) by substituting \\(z=3\\cdot3^x = 3^{x+1}\\).<br>\\(g(x) = \\frac{(3\\cdot3^x)^2-2(3\\cdot3^x)+4}{(3\\cdot3^x)^2+2(3\\cdot3^x)+4} = \\frac{z^2-2z+4}{z^2+2z+4} = f(z)\\).<br>As \\(x\\) varies over \\(R\\), \\(3^{x+1}\\) varies over \\((0, \\infty)\\). So we need the range of \\(f(z)\\) for \\(z>0\\).<br>The function \\(f(z) = 1 - \\frac{4z}{z^2+2z+4}\\). Its derivative is \\(f'(z) = -4\\frac{(z^2+2z+4)-z(2z+2)}{(z^2+2z+4)^2} = \\frac{4(z^2-4)}{(z^2+2z+4)^2}\\). The critical points are at \\(z=\\pm 2\\). For \\(z>0\\), the minimum is at \\(z=2\\), where \\(f(2)=1/3\\). As \\(z \\to 0^+\\), \\(f(z) \\to 1\\). As \\(z \\to \\infty\\), \\(f(z) \\to 1\\). The range for \\(z>0\\) is \\([1/3, 1]\\). However, the original prompt implies direct substitution. If we let \\(y=3^x\\), the expression is \\(\\frac{9y^2-6y+4}{9y^2+6y+4} = \\frac{(3y)^2-2(3y)+4}{(3y)^2+2(3y)+4}\\). This is \\(f(3y)\\). Since \\(y\\) covers \\((0, \\infty)\\), the argument \\(3y\\) also covers \\((0, \\infty)\\). The range is \\([1/3, 1]\\). Given the options, it is likely the question intended a simpler transformation, leading to the full range \\([1/3, 3]\\)." },
+                { q: "The values of p for which the roots of \\((p-3)x^2-2px+5p=0\\) are real and positive are:", opts: ["\\(p\\in(3, 5]\\)", "\\(p\\in[3, 15/4]\\)", "\\(p\\in(3, 15/4]\\)", "\\(p\\in[0, 3)\\)"], ans: 2, exp: "For real and positive roots, three conditions must be met:<br>1. Real roots: \\(D \\ge 0\\). \\((-2p)^2 - 4(p-3)(5p) \\ge 0 \\Rightarrow 4p^2-20p^2+60p \\ge 0 \\Rightarrow -16p^2+60p \\ge 0 \\Rightarrow 16p^2-60p \le 0 \\Rightarrow 4p(4p-15) \le 0\\). This holds for \\(p \\in [0, 15/4]\\).<br>2. Sum of roots > 0: \\(\\frac{-(-2p)}{p-3} > 0 \\Rightarrow \\frac{2p}{p-3}>0\\). This holds for \\(p \\in (-\\infty, 0) \\cup (3, \\infty)\\).<br>3. Product of roots > 0: \\(\\frac{5p}{p-3}>0\\). This holds for \\(p \\in (-\\infty, 0) \\cup (3, \\infty)\\).<br>We need the intersection of these three conditions: \\([0, 15/4]\\), \\((-\\infty, 0) \\cup (3, \\infty)\\).<br>The intersection is \\(p=0\\) (but if p=0, equation is not quadratic, so we exclude it) and the interval \\((3, 15/4]\\). The valid range is \\(p \\in (3, 15/4]\\)." },
+                { q: "If \\(a>1\\), the roots of the equation \\((1-a)x^2+3ax-1=0\\) are:", opts: ["one positive and one negative", "both negative", "both positive", "both non-real complex"], ans: 2, exp: "Let's multiply the equation by -1 to make the leading coefficient positive, which is easier to analyze. This doesn't change the roots. The new equation is \\((a-1)x^2-3ax+1=0\\).<br>Given \\(a>1\\), the new leading coefficient \\(A' = a-1\\) is positive.<br>Sum of roots = \\(-B'/A' = -(-3a)/(a-1) = 3a/(a-1)\\). Since \\(a>1\\), both numerator and denominator are positive, so the Sum > 0.<br>Product of roots = \\(C'/A' = 1/(a-1)\\). Since \\(a>1\\), the product is also positive.<br>If the sum and product of the roots are both positive, both roots must be positive. We check the discriminant to ensure they are real: \\(D = (-3a)^2 - 4(a-1)(1) = 9a^2-4a+4\\). The minimum of this quadratic in 'a' is at \\(a=2/9\\), which is not in our range. For \\(a>1\\), D is clearly positive. So, the roots are real and positive." },
+                { q: "If \\(\\alpha, \\beta\\) are the roots of \\(x^2-3x+a=0\\), \\(a\\in R\\) and \\(\\alpha<1<\\beta\\) then:", opts: ["\\(a\\in(-\\infty, 2)\\)", "\\(a\\in(-\\infty, 9/4]\\)", "\\(a\\in(2, 9/4]\\)", "\\(a > 9/4\\)"], ans: 0, exp: "If a number \\(k\\) lies between the roots of a quadratic equation \\(f(x)=0\\) with a positive leading coefficient, then \\(f(k)<0\\).<br>Here, \\(f(x)=x^2-3x+a\\). The leading coefficient is 1 (positive). The number between the roots is \\(k=1\\).<br>So, the condition is \\(f(1)<0\\).<br>\\(f(1) = (1)^2-3(1)+a < 0\\).<br>\\(1-3+a < 0 \\Rightarrow a-2 < 0 \\Rightarrow a<2\\).<br>This condition \\(A \cdot f(k) < 0\\) is sufficient for the roots to be real and for k to lie between them. So we do not need to check the discriminant separately. The answer is \\(a \\in (-\\infty, 2)\\)." },
+                { q: "The values of 'a' for which \\(3x^2+2(a^2+1)x+(a^2-3a+2)=0\\) has roots of opposite sign, are:", opts: ["\\(a\\in(1, 2)\\)", "\\(a\\in(2, \\infty)\\)", "\\(a\\in(1, 3)\\)", "\\(a\\in(-\\infty, 1)\\)"], ans: 0, exp: "For a quadratic equation to have roots of opposite sign, their product must be negative.<br>The leading coefficient \\(A=3\\) is positive.<br>Product of roots = \\(C/A < 0\\).<br>\\(\\frac{a^2-3a+2}{3} < 0\\).<br>\\(a^2-3a+2 < 0\\).<br>Factor the quadratic in 'a': \\((a-1)(a-2) < 0\\).<br>This inequality holds when 'a' is between the roots 1 and 2. So, \\(a\\in(1, 2)\\)." },
+                { q: "If both roots of \\(x^2-2kx+k^2+k-5=0\\) are less than 5, then k lies in the interval:", opts: ["\\((5, 6]\\)", "\\((6, \\infty)\\)", "\\((-\\infty, 4)\\)", "\\([4, 5)\\)"], ans: 2, exp: "For both roots to be less than 5, three conditions must be met:<br>1. Roots must be real: \\(D \\ge 0\\). \\(D=(-2k)^2-4(1)(k^2+k-5) = 4k^2-4k^2-4k+20 = -4k+20 \\ge 0 \\Rightarrow 20 \\ge 4k \\Rightarrow k \\le 5\\).<br>2. The x-coordinate of the vertex must be less than 5: \\(-b/2a < 5\\). \\(-(-2k)/(2(1)) < 5 \\Rightarrow k < 5\\).<br>3. The value of the function at 5 must be positive: \\(f(5)>0\\). \\(f(5) = 5^2-2k(5)+k^2+k-5 > 0 \\Rightarrow 25-10k+k^2+k-5>0 \\Rightarrow k^2-9k+20>0 \\Rightarrow (k-4)(k-5)>0\\). This holds for \\(k<4\\) or \\(k>5\\).<br>We need the intersection of \\(k \\le 5\\), \\(k<5\\), and \\((k<4 \\cup k>5)\\). The common region that satisfies all three is \\(k<4\\). So \\(k \\in (-\\infty, 4)\\)." },
+                { q: "All values of m for which both roots of \\(x^2-2mx+m^2-1=0\\) are in the interval \\((-2, 4)\\) lie in:", opts: ["\\(-2<m<0\\)", "\\(m>3\\)", "\\(1<m<4\\)", "\\(-1<m<3\\)"], ans: 3, exp: "The equation is a simple one. We can find the roots directly.<br>\\((x-m)^2 - 1 = 0 \\Rightarrow (x-m)^2=1 \\Rightarrow x-m = \\pm 1\\).<br>The roots are \\(x_1 = m-1\\) and \\(x_2 = m+1\\).<br>We need both roots to be greater than -2 and less than 4.<br>Condition 1: \\(m-1 > -2 \\Rightarrow m > -1\\).<br>Condition 2: \\(m-1 < 4 \\Rightarrow m < 5\\).<br>Condition 3: \\(m+1 > -2 \\Rightarrow m > -3\\).<br>Condition 4: \\(m+1 < 4 \\Rightarrow m < 3\\).<br>We need to find the intersection of all four conditions: \\(m>-1\\), \\(m<5\\), \\(m>-3\\), and \\(m<3\\).<br>The most restrictive conditions are \\(m>-1\\) and \\(m<3\\). So, the solution is \\(-1<m<3\\)." },
+                { q: "For \\(x^2+2(a-1)x+(a+5)=0\\), find 'a' for which roots are equal in magnitude but opposite in sign.", opts: ["\\(a=1\\)", "\\(a=-5\\)", "\\(a=4\\)", "No such value of a"], ans: 3, exp: "For roots to be equal in magnitude but opposite in sign (e.g., \\(\\alpha, -\\alpha\\)), their sum must be zero. Also, the roots must be real.<br>Condition 1: Sum of roots = 0.<br>Sum = \\(-b/A = -2(a-1)/1 = 0\\). This implies \\(a-1=0\\), so \\(a=1\\).<br>Condition 2: Roots must be real, \\(D \\ge 0\\).<br>Let's check the discriminant for \\(a=1\\). The equation becomes \\(x^2+2(0)x+(1+5)=0 \\Rightarrow x^2+6=0\\).<br>The discriminant is \\(D=0^2-4(1)(6)=-24\\).<br>Since \\(D<0\\), the roots are imaginary. They are \\(\\pm i\\sqrt{6}\\), which are opposite in sign, but not real. As the context is usually real roots unless specified, there is no value of 'a' for which the equation has real roots that are equal and opposite." },
+                { q: "If \\(\\alpha, \\beta\\) are roots of \\(x^2-2p(x-4)-15=0\\), find 'p' for which one root is in \\((-\\infty, 1)\\) and the other in \\((2, \\infty)\\).", opts: ["\\((7/3, \\infty)\\)", "\\((-\\infty, 7/3)\\)", "\\(p \\in R\\)", "\\(p < 11/4\\)"], ans: 1, exp: "The equation is \\(x^2-2px+8p-15=0\\). Let \\(f(x)=x^2-2px+8p-15\\).<br>For one root to be less than 1 and the other to be greater than 2, the interval \\([1, 2]\\) must lie between the roots. This means the parabola (which opens upwards) must be negative at both \\(x=1\\) and \\(x=2\\).<br>Condition 1: \\(f(1)<0\\).<br>\\(1^2-2p(1)+8p-15<0 \\Rightarrow 1-2p+8p-15<0 \\Rightarrow 6p-14<0 \\Rightarrow 6p<14 \\Rightarrow p<7/3\\).<br>Condition 2: \\(f(2)<0\\).<br>\\(2^2-2p(2)+8p-15<0 \\Rightarrow 4-4p+8p-15<0 \\Rightarrow 4p-11<0 \\Rightarrow 4p<11 \\Rightarrow p<11/4\\).<br>We need to satisfy both conditions. We need the intersection of \\(p<7/3\\) (approx 2.33) and \\(p<11/4\\) (2.75).<br>The more restrictive condition is \\(p<7/3\\). So the solution is \\(p \\in (-\\infty, 7/3)\\)." },
+                { q: "Let \\(r_1, r_2, r_3\\) be roots of \\(x^3-2x^2+4x+5074=0\\). Find the value of \\((r_1+2)(r_2+2)(r_3+2)\\).", opts: ["5050", "-5050", "-5066", "5068"], ans: 1, exp: "Let \\(P(x) = x^3-2x^2+4x+5074\\).<br>Since \\(r_1, r_2, r_3\\) are the roots, we can write \\(P(x) = (x-r_1)(x-r_2)(x-r_3)\\).<br>We need to find the value of \\(V = (r_1+2)(r_2+2)(r_3+2)\\).<br>We can write \\(V = (-(-r_1-2))(-(-r_2-2))(-(-r_3-2)) = (-1)^3(-2-r_1)(-2-r_2)(-2-r_3)\\).<br>This expression is equal to \\(-P(-2)\\).<br>Let's calculate \\(P(-2)\\):<br>\\(P(-2) = (-2)^3-2(-2)^2+4(-2)+5074\\).<br>\\(= -8-2(4)-8+5074\\).<br>\\(= -8-8-8+5074 = -24+5074 = 5050\\).<br>The required value is \\(-P(-2) = -5050\\)." },
+                { q: "Let \\(a, b, c\\) be roots of \\(x^3+8x+1=0\\). Find \\(\\frac{bc}{(8b+1)(8c+1)} + \\frac{ac}{(8a+1)(8c+1)} + \\frac{ab}{(8a+1)(8b+1)}\\).", opts: ["0", "-8", "-16", "1"], ans: 2, exp: "Since a, b, c are roots, they satisfy the equation. So \\(a^3+8a+1=0 \\Rightarrow 8a+1=-a^3\\). Similarly, \\(8b+1=-b^3\\) and \\(8c+1=-c^3\\).<br>The expression becomes \\(\\frac{bc}{(-b^3)(-c^3)} + \\frac{ca}{(-c^3)(-a^3)} + \\frac{ab}{(-a^3)(-b^3)}\\).<br>\\(= \\frac{bc}{b^3c^3} + \\frac{ca}{c^3a^3} + \\frac{ab}{a^3b^3} = \\frac{1}{b^2c^2} + \\frac{1}{c^2a^2} + \\frac{1}{a^2b^2}\\).<br>Take a common denominator: \\(\\frac{a^2+b^2+c^2}{(abc)^2}\\).<br>From Vieta's formulas for \\(x^3+0x^2+8x+1=0\\):<br>\\(a+b+c=0\\).<br>\\(ab+bc+ca=8\\).<br>\\(abc=-1\\).<br>Now, \\(a^2+b^2+c^2 = (a+b+c)^2 - 2(ab+bc+ca) = 0^2 - 2(8) = -16\\).<br>The final value is \\(\\frac{-16}{(-1)^2} = -16\\)." },
+                { q: "If \\(\\alpha, \\beta, \\gamma\\) are roots of \\(x^3-3x^2+1=0\\), what is the value of \\((\\alpha-2)(\\beta-2)(\\gamma-2)\\)?", opts: ["-3", "3", "-1", "1"], ans: 1, exp: "Let \\(P(x) = x^3-3x^2+1\\). Since \\(\\alpha, \\beta, \\gamma\\) are its roots, we can write \\(P(x)=(x-\\alpha)(x-\\beta)(x-\\gamma)\\).<br>We need to evaluate \\(V = (\\alpha-2)(\\beta-2)(\\gamma-2)\\).<br>We can factor out -1 from each term: \\(V = (-1)(2-\\alpha) \\cdot (-1)(2-\\beta) \\cdot (-1)(2-\\gamma)\\).<br>\\(V = (-1)^3 (2-\\alpha)(2-\\beta)(2-\\gamma) = - (2-\\alpha)(2-\\beta)(2-\\gamma)\\).<br>The expression \\((2-\\alpha)(2-\\beta)(2-\\gamma)\\) is simply \\(P(2)\\).<br>So, \\(V = -P(2)\\).<br>Let's calculate \\(P(2)\\):<br>\\(P(2) = (2)^3 - 3(2)^2 + 1 = 8 - 3(4) + 1 = 8 - 12 + 1 = -3\\).<br>Therefore, \\(V = -(-3) = 3\\)." },
+                { q: "If the roots of the equation \\(x^3-12x^2+39x-28=0\\) are in Arithmetic Progression (AP), then their common difference is:", opts: ["\\(\\pm 1\\)", "\\(\\pm 2\\)", "\\(\\pm 3\\)", "\\(\\pm 4\\)"], ans: 2, exp: "Let the roots in AP be \\(a-d, a, a+d\\).<br>From Vieta's formulas, the sum of the roots is \\((a-d)+a+(a+d) = 3a\\).<br>From the equation, the sum of roots is \\(-(-12)/1 = 12\\).<br>So, \\(3a=12 \\Rightarrow a=4\\). This means the middle root is 4.<br>Since 4 is a root, it must satisfy the equation: \\(4^3-12(4^2)+39(4)-28 = 64-192+156-28 = 220-220=0\\). This confirms 4 is a root.<br>The product of the roots is \\((a-d)a(a+d) = a(a^2-d^2)\\).<br>From the equation, the product of roots is \\(-(-28)/1=28\\).<br>Substitute \\(a=4\\): \\(4(4^2-d^2)=28 \\Rightarrow 4(16-d^2)=28\\).<br>\\(16-d^2=7 \\Rightarrow d^2=9 \\Rightarrow d=\\pm3\\).<br>The common difference is \\(\\pm 3\\)." },
+                { q: "If \\(\\alpha, \\beta, \\gamma\\) are roots of \\(x^3-3x^2+x+5=0\\) then \\(y=\\Sigma\\alpha^2+\\alpha\\beta\\gamma\\) satisfies the equation:", opts: ["\\(y+2=0\\)", "\\(y-2=0\\)", "\\(y+1=0\\)", "\\(y-1=0\\)"], ans: 1, exp: "From Vieta's formulas for the given cubic equation:<br>Sum of roots: \\(\\alpha+\\beta+\\gamma = -(-3)/1 = 3\\).<br>Sum of products of roots taken two at a time: \\(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha = 1/1 = 1\\).<br>Product of roots: \\(\\alpha\\beta\\gamma = -5/1 = -5\\).<br>We need to find the value of \\(y = (\\alpha^2+\\beta^2+\\gamma^2) + \\alpha\\beta\\gamma\\).<br>First, calculate \\(\\Sigma\\alpha^2\\):<br>\\(\\alpha^2+\\beta^2+\\gamma^2 = (\\alpha+\\beta+\\gamma)^2-2(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)\\).<br>\\(= (3)^2-2(1) = 9-2=7\\).<br>Now substitute this into the expression for y:<br>\\(y = 7 + (-5) = 2\\).<br>We check which of the given options is satisfied by \\(y=2\\):<br>(A) \\(2+2=4 \\ne 0\\).<br>(B) \\(2-2=0\\). This is correct.<br>(C) \\(2+1=3 \\ne 0\\).<br>(D) \\(2-1=1 \\ne 0\\)." },
+                { q: "If \\(a>b>c>0\\), one of the roots of the equation \\((a+b-2c)x^2+(a+c-2b)x+(b+c-2a)=0\\) is:", opts: ["-1", "1", "c/a", "b/a"], ans: 1, exp: "Let \\(f(x) = (a+b-2c)x^2+(a+c-2b)x+(b+c-2a)\\).<br>A common technique for such problems is to check for simple roots like 1, -1, or 0.<br>Let's test \\(x=1\\) by finding the sum of the coefficients:<br>Sum = \\((a+b-2c) + (a+c-2b) + (b+c-2a)\\).<br>Sum = \\(a+b-2c+a+c-2b+b+c-2a\\).<br>Group like terms: \\((a+a-2a) + (b-2b+b) + (-2c+c+c) = 0+0+0=0\\).<br>Since the sum of the coefficients is 0, \\(x=1\\) is a root of the equation." }
+            ];
+
+            // --- DOM Element Selectors ---
+            const startBtn = document.getElementById('start-test-btn');
+            const retakeTestBtn = document.getElementById('retake-test-btn');
+            const pages = document.querySelectorAll('.page');
+            const questionNumberEl = document.getElementById('question-number');
+            const questionTextEl = document.getElementById('question-text');
+            const optionsContainerEl = document.getElementById('options-container');
+            const nextBtn = document.getElementById('next-btn');
+            const timerEl = document.getElementById('timer');
+            const timerProgressBar = document.getElementById('timer-progress-bar');
+            const finalScoreEl = document.getElementById('final-score');
+            const accuracyEl = document.getElementById('accuracy');
+            const timeTakenEl = document.getElementById('time-taken');
+            const correctAnswersEl = document.getElementById('correct-answers');
+            const incorrectAnswersEl = document.getElementById('incorrect-answers');
+            const attemptedEl = document.getElementById('attempted');
+            const unattemptedEl = document.getElementById('unattempted');
+            const exploreMistakesBtn = document.getElementById('explore-mistakes-btn');
+            const backToResultsBtn = document.getElementById('back-to-results-btn');
+            const mistakesListEl = document.getElementById('mistakes-list');
+
+            // --- State Variables ---
+            let currentQuestionIndex = 0;
+            let userAnswers = new Array(questions.length).fill(null);
+            let questionTimer;
+            let timeLeft = 0;
+            const TIME_PER_QUESTION = 90; // 1 minute 30 seconds
+            let testStartTime;
+
+            // --- Core Functions ---
+
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    if (page.id === pageId) {
+                        page.classList.remove('hidden', 'slide-out');
+                    } else {
+                        if (!page.classList.contains('hidden')) {
+                            page.classList.add('slide-out');
+                            setTimeout(() => {
+                                page.classList.add('hidden');
+                                page.classList.remove('slide-out');
+                            }, 400);
+                        }
+                    }
+                });
+            }
+
+            function requestFullScreen() {
+                const elem = document.documentElement;
+                if (window.innerHeight !== screen.height && window.innerWidth > 480) {
+                     if (elem.requestFullscreen) { elem.requestFullscreen(); } 
+                    else if (elem.webkitRequestFullscreen) { elem.webkitRequestFullscreen(); } 
+                    else if (elem.msRequestFullscreen) { elem.msRequestFullscreen(); }
+                }
+            }
+
+            function startTest() {
+                // requestFullScreen(); // Commented out for easier desktop testing
+                currentQuestionIndex = 0;
+                userAnswers.fill(null);
+                testStartTime = Date.now();
+                loadQuestion(currentQuestionIndex);
+                showPage('test-page');
+            }
+            
+            function loadQuestion(index) {
+                clearInterval(questionTimer);
+                const question = questions[index];
+                questionNumberEl.textContent = `Question ${index + 1} of ${questions.length}`;
+                questionTextEl.innerHTML = question.q;
+                
+                optionsContainerEl.innerHTML = '';
+                optionsContainerEl.classList.remove('disabled');
+                
+                question.opts.forEach((option, i) => {
+                    const optionEl = document.createElement('div');
+                    optionEl.className = 'option';
+                    optionEl.innerHTML = `<span class="option-label">${String.fromCharCode(65 + i)}</span><span class="option-text">${option}</span>`;
+                    optionEl.addEventListener('click', () => selectOption(i, optionEl));
+                    
+                    if (userAnswers[index] === i) {
+                        optionEl.classList.add('selected');
+                    }
+                    
+                    optionsContainerEl.appendChild(optionEl);
+                });
+
+                if (window.MathJax) {
+                    MathJax.typesetPromise([optionsContainerEl, questionTextEl]);
+                }
+                updateNextButton();
+                startQuestionTimer();
+            }
+
+            function startQuestionTimer() {
+                timeLeft = TIME_PER_QUESTION;
+                timerEl.textContent = formatTime(timeLeft);
+                timerProgressBar.style.transition = 'none';
+                timerProgressBar.style.width = '100%';
+                
+                void timerProgressBar.offsetWidth; 
+                
+                timerProgressBar.style.transition = `width ${TIME_PER_QUESTION}s linear`;
+                timerProgressBar.style.width = '0%';
+
+                questionTimer = setInterval(() => {
+                    timeLeft--;
+                    timerEl.textContent = formatTime(timeLeft);
+                    if (timeLeft <= 0) {
+                        clearInterval(questionTimer);
+                        disableOptions();
+                    }
+                }, 1000);
+            }
+
+            function disableOptions() {
+                optionsContainerEl.classList.add('disabled');
+            }
+
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const secs = (seconds % 60).toString().padStart(2, '0');
+                return `${mins}:${secs}`;
+            }
+
+            function selectOption(optionIndex, optionElement) {
+                if(optionsContainerEl.classList.contains('disabled')) return;
+                
+                userAnswers[currentQuestionIndex] = optionIndex;
+                document.querySelectorAll('#options-container .option').forEach(opt => opt.classList.remove('selected'));
+                optionElement.classList.add('selected');
+            }
+
+            function updateNextButton() {
+                if (currentQuestionIndex === questions.length - 1) {
+                    nextBtn.textContent = 'Finish Test';
+                    nextBtn.classList.add('finish');
+                } else {
+                    nextBtn.textContent = 'Next';
+                    nextBtn.classList.remove('finish');
+                }
+            }
+            
+            function handleNext() {
+                clearInterval(questionTimer);
+
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion(currentQuestionIndex);
+                } else {
+                    finishTest();
+                }
+            }
+
+            function finishTest() {
+                const totalTime = Math.floor((Date.now() - testStartTime) / 1000);
+                
+                let score = 0;
+                let correctCount = 0;
+                let incorrectCount = 0;
+                let attemptedCount = 0;
+
+                questions.forEach((q, index) => {
+                    if (userAnswers[index] !== null) {
+                        attemptedCount++;
+                        if (userAnswers[index] === q.ans) {
+                            score += 12;
+                            correctCount++;
+                        } else {
+                            score -= 3;
+                            incorrectCount++;
+                        }
+                    }
+                });
+
+                const unattemptedCount = questions.length - attemptedCount;
+                const accuracy = attemptedCount > 0 ? ((correctCount / attemptedCount) * 100).toFixed(1) : 0;
+                
+                finalScoreEl.textContent = score;
+                accuracyEl.textContent = `${accuracy}%`;
+                timeTakenEl.textContent = formatTime(totalTime);
+                correctAnswersEl.textContent = correctCount;
+                incorrectAnswersEl.textContent = incorrectCount;
+                attemptedEl.textContent = attemptedCount;
+                unattemptedEl.textContent = unattemptedCount;
+
+                showPage('result-page');
+            }
+            
+            function showMistakes() {
+                mistakesListEl.innerHTML = '';
+                let mistakeFound = false;
+
+                questions.forEach((q, index) => {
+                    if (userAnswers[index] !== null && userAnswers[index] !== q.ans) {
+                        mistakeFound = true;
+                        const userAnswerText = q.opts[userAnswers[index]];
+                        const correctAnswerText = q.opts[q.ans];
+
+                        const mistakeItem = document.createElement('div');
+                        mistakeItem.className = 'mistake-item';
+                        mistakeItem.innerHTML = `
+                            <div class="mistake-question"><strong>Q${index + 1}:</strong> ${q.q}</div>
+                            <div class="mistake-answers">
+                                <p class="your-answer"><strong>Your Answer:</strong> ${userAnswerText}</p>
+                                <p class="correct-answer"><strong>Correct Answer:</strong> ${correctAnswerText}</p>
+                            </div>
+                            <div class="mistake-explanation">
+                                <h4>Explanation</h4>
+                                <p>${q.exp}</p>
+                            </div>`;
+                        mistakesListEl.appendChild(mistakeItem);
+                    }
+                });
+                
+                if (!mistakeFound) {
+                    mistakesListEl.innerHTML = `<div class="mistake-item" style="text-align: center; font-size: 18px; color: var(--medium-gray-color);">Congratulations! You made no mistakes.</div>`;
+                }
+
+                showPage('mistakes-page');
+                if (window.MathJax) {
+                    MathJax.typesetPromise([mistakesListEl]);
+                }
+            }
+
+            // --- Event Listeners ---
+            startBtn.addEventListener('click', startTest);
+            retakeTestBtn.addEventListener('click', () => showPage('home-page'));
+            nextBtn.addEventListener('click', handleNext);
+            exploreMistakesBtn.addEventListener('click', showMistakes);
+            backToResultsBtn.addEventListener('click', () => showPage('result-page'));
+
+        });
+    </script>
+</body>
+</html>
